@@ -55,5 +55,8 @@ Published under [Arcturion Technologies](https://github.com/ArcturionTechnologie
 
 ## Contact
 
+Open to remote roles and contract gigs in AI implementation, automation, and evaluation.
+
+- Email: [robert@arcturiongroup.com](mailto:robert@arcturiongroup.com)
 - LinkedIn: [Robert Lingoes](https://www.linkedin.com/in/robertlingoes/)
 - Portfolio: [arcturiongroup.com](https://arcturiongroup.com/)
