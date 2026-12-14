@@ -1,62 +1,204 @@
-## Robert Lingoes — Software and AI Engineering
+<p align="center"><img src="./assets/banner.svg" alt="Robert Lingoes · AI Systems Designer · Creative Director" width="100%"></p>
 
-I design and build AI agent systems: knowledge-graph memory, multi-agent architecture, model routing and inference infrastructure, evaluation tooling, and native macOS integrations. I own the requirements, architecture and review; implementation is AI-assisted, working with Claude Code and OpenAI Codex.
+<p align="center">
+<a href="https://github.com/ArcturionTechnologies"><img src="https://img.shields.io/badge/Arcturion%20Technologies-1B1F23?style=flat-square&labelColor=1B1F23&color=A8C0CC" alt="Arcturion Technologies"></a>
+<a href="https://www.linkedin.com/in/robertlingoes/"><img src="https://img.shields.io/badge/LinkedIn-1B1F23?style=flat-square&logo=linkedin&logoColor=A8C0CC&labelColor=1B1F23&color=3E4850" alt="LinkedIn"></a>
+<img src="https://img.shields.io/badge/Massachusetts%2C%20USA-1B1F23?style=flat-square&labelColor=1B1F23&color=3E4850" alt="Massachusetts, USA">
+<img src="https://img.shields.io/badge/Open%20to-remote%20roles-A8C0CC?style=flat-square&labelColor=1B1F23" alt="Open to remote roles">
+</p>
 
-My open-source work lives in two places: the projects below, and the [Arcturion Technologies organization](https://github.com/ArcturionTechnologies), which publishes the Arcturion Brain knowledge-graph engine, the constellation architecture for multi-agent workspaces, and the evaluation and governance tools.
+## ◾ Hello
 
-## Model routing and inference infrastructure
+Since February 2026 I've been designing a working team of AI agents and everything they stand on: a shared memory they can cite, a way to hand work to each other across tools, checks that catch them drifting, and a rule that anything irreversible waits for a person.
 
-| Build | Problem | Architecture / approach | Stack |
-| --- | --- | --- | --- |
-| [local-llm-router](https://github.com/Robert-ArcturionTech/local-llm-router) | Different tasks need different model sizes, and local inference competes with the machine's memory and thermal headroom. | Local-first tiered routing: picks a starting tier from the task signature (stakes, context size, bulk loops), an optional small-model complexity rating, or a rejected answer. Walks a fallback chain that steps down locally under pressure, then up to cloud tiers. Every attempt passes a thermal/heartbeat gate, a single-heavy-model lock, a rate guard and a budget tracker, and skipped attempts are logged with the reason. | Python (standard library), MLX, LM Studio / OpenAI-compatible local servers, macOS thermal signals |
-| [llm-cost-meter](https://github.com/Robert-ArcturionTech/llm-cost-meter) | Usage and cost are spread across logs from different agent tools. | Reads the logs agents already write (Claude Code, Codex, router and provider logs), loads them into SQLite, and reports cost, latency and tokens per agent and per model, with efficiency findings. Missing fields stay marked as missing. | Python (standard library), SQLite |
+I write the requirements and the architecture, direct AI coding agents to build it, and review every result. Every project here was designed and directed by me, with AI coding agents writing the code.
 
-## AI and agent systems
+Before this I spent nearly two decades in the salon industry, eight of those years as owner and creative director of my own salon. It taught me to listen closely and to give a place one consistent look and voice. I bring both to how these systems feel to use.
 
-| Build | Problem | Architecture / approach | Stack |
-| --- | --- | --- | --- |
-| [cross-harness-canon](https://github.com/Robert-ArcturionTech/cross-harness-canon) | Agent instructions maintained separately per coding tool drift apart. | Generates `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `HERMES.md` and `ANTIGRAVITY.md` from one source, identical except for three registry-driven lines. A `--check` mode fails CI when any file drifts or is hand-edited. | Python (standard library, one file) |
-| [agent-behavior-hooks](https://github.com/Robert-ArcturionTech/agent-behavior-hooks) | Agents have no reliable sense of time, answer length or repetition. | Claude Code hooks for a per-turn wall-clock stamp, response-length guidance tied to the question, per-model nudges, a crash-safe wrapper and a loop guard. Fail-open: if a hook breaks, the session continues. | Python (standard library) |
-| [arcturion-engineering](https://github.com/Robert-ArcturionTech/arcturion-engineering) | Large codebases waste context, and changes get accepted without enough review. | A Claude Code plugin of five skills: context-engineering discipline, a local symbol index (`codegraph`) over SQLite for six languages, a budget-capped second-model review returning a PASS / CONCERNS / FAIL verdict, component scaffolds with starter tests, and a skill linter. | Python, bash, SQLite |
+## ◾ What I'm building now
 
-## Native apps and integrations
+<table>
+<tr>
+<td width="50%" valign="top">
 
-| Build | Problem | Architecture / approach | Stack |
-| --- | --- | --- | --- |
-| [apple-reminders-mcp](https://github.com/Robert-ArcturionTech/apple-reminders-mcp) | Assistants need to manage real tasks in Apple Reminders without fragile automation. | A native MCP server over stdio using EventKit directly (no AppleScript or shell-outs), preserving ids, alarms and notes. Deletion requires `confirm: true`. | Swift, EventKit, MCP |
-| [spotify-mcp](https://github.com/Robert-ArcturionTech/spotify-mcp) | Music control from an agent needs explicit, inspectable actions. | A dependency-free MCP server (stdio JSON-RPC 2.0) exposing playback, queue, search, library and bulk playlist tools. Destructive tools return a dry-run preview unless `confirm=true`. | Python (standard library), MCP, Spotify Web API |
+**🎫 Work handoff across six coding tools**<br>
+One ticket queue that Claude Code, Codex, Grok, Hermes, Gemini CLI and Antigravity all read and write. Tickets carry a lease, a review tier and a done-when list, and approvals always stay with a person. 65 tickets closed in its first week.
 
-## How I organize agents and knowledge
+</td>
+<td width="50%" valign="top">
 
-Every agent gets the same numbered folder template, so one layout covers about 15 agents. Knowledge lives in four named stores, and tools and services run in a separate runtime layer. Business and personal work stay apart through capacity-scoped surfaces.
+**🧠 Memory, version two**<br>
+The knowledge graph now retrieves at the passage level, watches every agent workspace live, and reads PDFs as well as notes. Cloud agents reach it through an authenticated tunnel; nothing is exposed without access control.
 
-```text
-<Agent>/                          Knowledge stores
-├── 00 🛡 Governance              ├── Brain        knowledge-graph memory engine (SQLite)
-├── 000 🤖 <Agent> core           ├── ATLAS        knowledge vault, 18 HQ domains
-│   Boot · Knowledge · Memory     ├── HQ           company tower, organized by brand
-│   Skills · Tools                └── Runtime      infrastructure, separate by boundary manifest
-├── 01 🖥️ Jurisdiction Overview
-├── 02–08 domain departments      Surfaces: Grok Bot · Claude Code · Codex · Gemini · Hermes
-├── 09_Linked_Surfaces            Obsidian · Discord · Telegram · Notion · iPhone Shortcut
-├── 77 🛠 Back Office · 88 📦 Deliverables · 99 🗄️ Archive   Voice · governed calendar
-└── harness-neutral instruction files · approvals.json
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**🌙 Dream mode and taste**<br>
+Off-hours, agents pair far-apart but related notes into hunches worth a second look. A separate critic scores creative work against references a person has already approved, so "good" means my taste, not a model's.
+
+</td>
+<td width="50%" valign="top">
+
+**🎙️ A voice front door**<br>
+Hands-free access to the agent team: ask a question, or read and file notes in the knowledge vault, by voice. Nothing is deleted by voice, and every write is backed up first.
+
+</td>
+</tr>
+</table>
+
+## ◾ By the numbers
+
+<table>
+  <tr>
+    <td align="center"><b>655K+</b><br><sub>nodes in the live memory graph</sub></td>
+    <td align="center"><b>5.6M</b><br><sub>relationships between them</sub></td>
+    <td align="center"><b>82</b><br><sub>relationship types in 12 families</sub></td>
+    <td align="center"><b>1,700+</b><br><sub>tests in the memory engine</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><b>13</b><br><sub>specialist agent workspaces</sub></td>
+    <td align="center"><b>34</b><br><sub>bots in a Grok team</sub></td>
+    <td align="center"><b>6</b><br><sub>coding tools, one instruction source</sub></td>
+    <td align="center"><b>111</b><br><sub>shared agent skills</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><b>19</b><br><sub>knowledge domains in the document vault</sub></td>
+    <td align="center"><b>65</b><br><sub>work tickets closed since Dec 12</sub></td>
+    <td align="center"><b>Nightly</b><br><sub>eval run with a model judge</sub></td>
+    <td align="center"><b>25</b><br><sub>MIT-licensed public tools</sub></td>
+  </tr>
+</table>
+
+<sub>All figures read from my own systems on 14 December 2026. Everything listed here is built and in use; nothing is a plan.</sub>
+
+## ◾ How the pieces fit
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#1B1F23","primaryTextColor":"#E4E7E9","primaryBorderColor":"#A8C0CC","lineColor":"#8F9AA2","secondaryColor":"#3E4850","tertiaryColor":"#24292E","clusterBkg":"#24292E","clusterBorder":"#3E4850","fontFamily":"ui-monospace, SFMono-Regular, Menlo, monospace"}}}%%
+flowchart TB
+  R(["Me · requirements, architecture, review"])
+  subgraph IN["How work arrives"]
+    direction LR
+    VO["Voice front door"]
+    T["Work tickets<br/>leases · review tiers"]
+  end
+  subgraph TEAM["Agent team"]
+    direction LR
+    H["6 coding tools<br/>one instruction source"]
+    A["13 agent workspaces<br/>34-bot Grok team"]
+    S["111 shared skills"]
+  end
+  subgraph MEM["Memory"]
+    direction LR
+    V["Document vault<br/>19 domains"] --> B[("Knowledge graph<br/>655K+ nodes")] --> D["Dream mode<br/>taste critic"]
+  end
+  subgraph TRUST["Trust"]
+    direction LR
+    E["Nightly evals"]
+    G["Approval gates<br/>sends · spends · deletes wait for me"]
+  end
+  R --> IN --> TEAM
+  TEAM <--> MEM
+  TEAM --> TRUST
 ```
 
-Full write-up: [architecture showcase](https://github.com/ArcturionTechnologies/constellation-architecture/blob/main/docs/folder-architecture.md) · public tour: [Constellation Architecture](https://github.com/ArcturionTechnologies/constellation-architecture).
+## ◾ How I work
 
-## Org-level builds
+| ✏️ Design | 🤖 Direct | 🔍 Review | 🛡️ Govern |
+| :-- | :-- | :-- | :-- |
+| I write the requirements and the architecture, and decide where a person must approve. | AI coding agents (Claude Code, Codex, Cursor) write the code under that direction. | I read every result. Tests and CI gate the work, and each README states the project's limits. | Anything irreversible waits for a human: sends, spends, deletes. |
 
-Published under [Arcturion Technologies](https://github.com/ArcturionTechnologies):
+## ◾ Things I've built
 
-- **Knowledge and memory:** [Arcturion Brain](https://github.com/ArcturionTechnologies/arcturion-brain) (knowledge-graph memory engine with a typed predicate ontology), [Constellation Architecture](https://github.com/ArcturionTechnologies/constellation-architecture) (file-first multi-agent workspace design), [Arcturion Memory](https://github.com/ArcturionTechnologies/arcturion-memory).
-- **Evaluation and governance:** [Arcturion Evals](https://github.com/ArcturionTechnologies/arcturion-evals), [Arcturion Flywheel](https://github.com/ArcturionTechnologies/arcturion-flywheel), [Arcturion Decision Router](https://github.com/ArcturionTechnologies/arcturion-decision-router), [Arcturion Governance](https://github.com/ArcturionTechnologies/arcturion-governance).
-- **Native apps:** [Arcturion Images](https://github.com/ArcturionTechnologies/arcturion-images) (Swift/SwiftUI macOS media catalog).
+### 1 · [Arcturion Brain](https://github.com/ArcturionTechnologies/arcturion-brain)
+**A knowledge graph that gives agents the decisions and evidence behind the work.**
 
-## Contact
+Indexes a folder of files into a graph of typed, directed relationships, then assembles a budgeted, source-linked context pack for a question. People can follow the same references the agent used. This is the open-source edition of the memory described above.
 
-Open to remote roles and contract gigs in AI implementation, automation, and evaluation.
+- **Stack:** Python · SQLite (full-text search) · YAML · MCP and HTTP interfaces · JavaScript/HTML demo
+- **Live demo:** [open the constellation →](https://arcturiontechnologies.github.io/arcturion-brain/)
 
-- Email: [robert@arcturiongroup.com](mailto:robert@arcturiongroup.com)
-- LinkedIn: [Robert Lingoes](https://www.linkedin.com/in/robertlingoes/)
-- Portfolio: [arcturiongroup.com](https://arcturiongroup.com/)
+### 2 · [Arcturion Architecture](https://github.com/ArcturionTechnologies/constellation-architecture)
+**A file-first design for running many agents: people can walk through it, agents can boot from it.**
+
+Agent workspaces, a shared HQ, a document vault and a retrieval layer, with a boot manifest, a synthetic sample agent and checks you can run.
+
+- **Stack:** Markdown · HTML/CSS tour · Python checks · GitHub Actions
+- **Live demo:** [take the architecture tour →](https://arcturiontechnologies.github.io/constellation-architecture/)
+
+### 3 · [ArcturionEvals](https://github.com/ArcturionTechnologies/arcturion-evals)
+**Catch agent regressions before a person trips over them.**
+
+Runs fixed tasks against any agent, scores the answers with deterministic checks, keeps a history and draws the trend. An offline replay demo needs no model, network or API key.
+
+- **Stack:** Python (standard library only) · GitHub Actions
+
+### 4 · [arcturion-engineering](https://github.com/Robert-ArcturionTech/arcturion-engineering)
+**A Claude Code plugin for spending context well and reviewing before you merge.**
+
+Five skills: context-engineering discipline, a local symbol index, a budget-capped second-model review that returns PASS / CONCERNS / FAIL, component scaffolds with starter tests, and a skill linter.
+
+- **Stack:** Python · Bash · SQLite
+
+### 5 · [apple-reminders-mcp](https://github.com/Robert-ArcturionTech/apple-reminders-mcp)
+**A native MCP server for Apple Reminders.**
+
+Lets an MCP client list, search, create, update, complete, move and delete reminders over stdio, using EventKit directly, with no AppleScript. Deletion requires `confirm: true`.
+
+- **Stack:** Swift · EventKit · MCP · GitHub Actions
+
+### 6 · [cross-harness-canon](https://github.com/Robert-ArcturionTech/cross-harness-canon)
+**Write your agent instructions once.**
+
+Generates `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `HERMES.md` and `ANTIGRAVITY.md` from one source, and a `--check` mode fails CI the moment any file drifts.
+
+- **Stack:** Python (standard library, one file) · GitHub Actions
+
+### 7 · [ArcturionGovernance](https://github.com/ArcturionTechnologies/arcturion-governance)
+**Keeping a shared agent workspace honest.**
+
+Five tools: an auto-fixer that only makes changes it can undo, a drift sentinel, a weekly agent scorecard, a decision journal and a second-opinion advisor.
+
+- **Stack:** Python (standard library only) · GitHub Actions
+
+## ◾ More public builds
+
+Also open source, all MIT-licensed:
+
+| Area | Projects |
+| :-- | :-- |
+| **Memory and knowledge** | [arcturion-memory](https://github.com/ArcturionTechnologies/arcturion-memory) audits, dedupes and searches Markdown agent memory · [arcturion-wikilink-tools](https://github.com/ArcturionTechnologies/arcturion-wikilink-tools) maintains links and folder indexes in a vault · [arcturion-research](https://github.com/ArcturionTechnologies/arcturion-research) routes research queries across sources |
+| **Agent behavior and governance** | [arcturion-decision-router](https://github.com/ArcturionTechnologies/arcturion-decision-router) rules first, optional model advice, a receipt for every answer · [arcturion-flywheel](https://github.com/ArcturionTechnologies/arcturion-flywheel) turns corrections into eval cases · [arcturion-grounding-gates](https://github.com/ArcturionTechnologies/arcturion-grounding-gates) verification hooks · [agent-behavior-hooks](https://github.com/Robert-ArcturionTech/agent-behavior-hooks) Claude Code hooks · [arcturion-skill-sync](https://github.com/ArcturionTechnologies/arcturion-skill-sync) one skill folder across Claude Code, Codex and Hermes · [harness-neutrality](https://github.com/ArcturionTechnologies/harness-neutrality) instruction files from one configuration · [arcturion-gate](https://github.com/ArcturionTechnologies/arcturion-gate) experimental credential-use workflows |
+| **Operations** | [llm-cost-meter](https://github.com/Robert-ArcturionTech/llm-cost-meter) weekly cost and latency per agent and model · [arcturion-reach](https://github.com/ArcturionTechnologies/arcturion-reach) a local mailbox between agent sessions · [arcturion-workflows](https://github.com/ArcturionTechnologies/arcturion-workflows) n8n workflows as JSON and code |
+| **Native and MCP** | [spotify-mcp](https://github.com/Robert-ArcturionTech/spotify-mcp) Spotify over MCP · [arcturion-images](https://github.com/ArcturionTechnologies/arcturion-images) a macOS media catalog in Swift |
+
+The production systems behind these (the live memory, the agent team, the apps) stay private because they hold my own data. The public repos are open-source editions of the same tooling.
+
+## ◾ Creative direction
+
+- **Salon, 2016 to 2024.** Owner and creative director of my own salon: the branding and look, social content, photo shoots, editorial work and marketing.
+- **Brand systems.** Brand bibles for a family of brands, each with its own palette, type, logo rules and writing voice.
+- **Web design.** [arcturionshop.com](https://arcturionshop.com), a live store designed and directed by me, built with AI coding agents.
+- **AI content.** Image, video and voice work directed from brief to finished piece, with ChatGPT image generation, Grok Imagine, Canva AI, fal.ai, Google Veo, Seedance, Google Flow and ElevenLabs.
+
+## ◾ Stack
+
+<img src="https://img.shields.io/badge/Python-1B1F23?style=flat-square&logo=python&logoColor=A8C0CC&labelColor=1B1F23&color=3E4850" alt="Python">
+<img src="https://img.shields.io/badge/Swift-1B1F23?style=flat-square&logo=swift&logoColor=A8C0CC&labelColor=1B1F23&color=3E4850" alt="Swift">
+<img src="https://img.shields.io/badge/SQLite-1B1F23?style=flat-square&logo=sqlite&logoColor=A8C0CC&labelColor=1B1F23&color=3E4850" alt="SQLite">
+<img src="https://img.shields.io/badge/MCP-1B1F23?style=flat-square&labelColor=1B1F23&color=3E4850" alt="MCP">
+<img src="https://img.shields.io/badge/JavaScript-1B1F23?style=flat-square&logo=javascript&logoColor=A8C0CC&labelColor=1B1F23&color=3E4850" alt="JavaScript">
+<img src="https://img.shields.io/badge/HTML-1B1F23?style=flat-square&logo=html5&logoColor=A8C0CC&labelColor=1B1F23&color=3E4850" alt="HTML">
+<img src="https://img.shields.io/badge/Shell-1B1F23?style=flat-square&logo=gnubash&logoColor=A8C0CC&labelColor=1B1F23&color=3E4850" alt="Shell">
+<img src="https://img.shields.io/badge/GitHub%20Actions-1B1F23?style=flat-square&logo=githubactions&logoColor=A8C0CC&labelColor=1B1F23&color=3E4850" alt="GitHub Actions">
+<img src="https://img.shields.io/badge/n8n-1B1F23?style=flat-square&logo=n8n&logoColor=A8C0CC&labelColor=1B1F23&color=3E4850" alt="n8n">
+
+**AI coding tools I direct:** Claude Code · Codex · Cursor · Gemini CLI · Hermes · Antigravity · Grok · ChatGPT
+
+## ◾ Say hello
+
+- Website: [arcturiongroup.com](https://arcturiongroup.com/)
+- LinkedIn: [robertlingoes](https://www.linkedin.com/in/robertlingoes/)
+- Arcturion Technologies: [github.com/ArcturionTechnologies](https://github.com/ArcturionTechnologies)
