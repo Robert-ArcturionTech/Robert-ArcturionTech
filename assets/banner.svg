@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Robert Lingoes, AI Systems Designer and Creative Director">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14171A"/>
+      <stop offset="1" stop-color="#262C31"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#3E4850" stroke-opacity=".28" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#A8C0CC" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#A8C0CC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#grid)"/>
+  <circle cx="955" cy="160" r="150" fill="url(#glow)"/>
+
+  <!-- system map: a person at the centre, the layers around it -->
+  <g stroke="#8F9AA2" stroke-opacity=".5" stroke-width="1.2" fill="none">
+    <path d="M955 160L850 80M955 160L1065 78M955 160L1090 175M955 160L1040 255M955 160L865 245M955 160L825 160"/>
+    <path d="M850 80L1065 78L1090 175L1040 255L865 245L825 160Z" stroke-dasharray="3 5" stroke-opacity=".35"/>
+  </g>
+  <g font-family="Menlo, Consolas, monospace" font-size="12" letter-spacing="1" fill="#C9D3D9">
+    <circle cx="955" cy="160" r="9" fill="#E4E7E9"/>
+    <circle cx="850" cy="80" r="5" fill="#A8C0CC"/><text x="782" y="66">MEMORY</text>
+    <circle cx="1065" cy="78" r="5" fill="#A8C0CC"/><text x="1036" y="62">AGENTS</text>
+    <circle cx="1090" cy="175" r="5" fill="#A8C0CC"/><text x="1102" y="179">HANDOFF</text>
+    <circle cx="1040" cy="255" r="5" fill="#A8C0CC"/><text x="1018" y="280">EVALS</text>
+    <circle cx="865" cy="245" r="5" fill="#A8C0CC"/><text x="800" y="272">APPROVAL</text>
+    <circle cx="825" cy="160" r="5" fill="#A8C0CC"/><text x="752" y="164">TOOLS</text>
+  </g>
+
+  <text x="64" y="118" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="6" fill="#E4E7E9">ROBERT LINGOES</text>
+  <rect x="66" y="140" width="72" height="3" fill="#A8C0CC"/>
+  <text x="64" y="182" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" letter-spacing="3" fill="#A8C0CC">AI SYSTEMS DESIGNER  ·  CREATIVE DIRECTOR</text>
+  <text x="64" y="222" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#C9D3D9">I design how a team of AI agents remembers, hands off work,</text>
+  <text x="64" y="246" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#C9D3D9">checks itself and asks a person first.</text>
+  <text x="64" y="284" font-family="Menlo, Consolas, monospace" font-size="13" letter-spacing="1" fill="#8F9AA2">ARCTURION TECHNOLOGIES  ·  MASSACHUSETTS, USA</text>
+</svg>
