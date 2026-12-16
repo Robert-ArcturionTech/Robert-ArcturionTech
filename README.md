@@ -1,4 +1,4 @@
-<p align="center"><img src="./assets/banner.svg" alt="Robert Lingoes · I design and build AI systems, and the brands that run on them." width="100%"></p>
+<p align="center"><img src="./assets/banner.svg" alt="Robert Lingoes · What would you create if I told you that you can build anything your mind can conceive?" width="100%"></p>
 
 <p align="center">
 <a href="https://github.com/ArcturionTechnologies"><img src="https://img.shields.io/badge/Arcturion%20Technologies-0B4148?style=flat-square&labelColor=0B4148&color=8FF3E8" alt="Arcturion Technologies"></a>
