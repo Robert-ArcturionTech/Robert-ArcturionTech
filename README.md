@@ -3,17 +3,29 @@
 <p align="center">
 <a href="https://github.com/ArcturionTechnologies"><img src="https://img.shields.io/badge/Arcturion%20Technologies-1B1F23?style=flat-square&labelColor=1B1F23&color=A8C0CC" alt="Arcturion Technologies"></a>
 <a href="https://www.linkedin.com/in/robertlingoes/"><img src="https://img.shields.io/badge/LinkedIn-1B1F23?style=flat-square&logo=linkedin&logoColor=A8C0CC&labelColor=1B1F23&color=3E4850" alt="LinkedIn"></a>
+<a href="https://arcturiongroup.com/"><img src="https://img.shields.io/badge/arcturiongroup.com-1B1F23?style=flat-square&labelColor=1B1F23&color=3E4850" alt="arcturiongroup.com"></a>
+<a href="https://arcturiontech.gumroad.com/"><img src="https://img.shields.io/badge/Gumroad-1B1F23?style=flat-square&logo=gumroad&logoColor=A8C0CC&labelColor=1B1F23&color=3E4850" alt="Gumroad"></a>
+<a href="https://x.com/ArcturionGroup"><img src="https://img.shields.io/badge/X-1B1F23?style=flat-square&logo=x&logoColor=A8C0CC&labelColor=1B1F23&color=3E4850" alt="X"></a>
+<a href="https://www.instagram.com/arcturiongroup/"><img src="https://img.shields.io/badge/Instagram-1B1F23?style=flat-square&logo=instagram&logoColor=A8C0CC&labelColor=1B1F23&color=3E4850" alt="Instagram"></a>
 <img src="https://img.shields.io/badge/Massachusetts%2C%20USA-1B1F23?style=flat-square&labelColor=1B1F23&color=3E4850" alt="Massachusetts, USA">
 <img src="https://img.shields.io/badge/Open%20to-remote%20roles-A8C0CC?style=flat-square&labelColor=1B1F23" alt="Open to remote roles">
 </p>
 
 ## ◾ Hello
 
-Since February 2026 I've been designing a working team of AI agents and everything they stand on: a shared memory they can cite, a way to hand work to each other across tools, checks that catch them drifting, and a rule that anything irreversible waits for a person.
+I'm an independent AI systems designer.
 
-I write the requirements and the architecture, direct AI coding agents to build it, and review every result. Every project here was designed and directed by me, with AI coding agents writing the code.
+Since February 2026 I've built a company that runs on AI: specialist agents working live, custom apps, the open tools on this page and a shop that runs on the same system. I define the requirements, the agent responsibilities, how information moves and where a person reviews the work. AI coding tools write most of the code, and I review every result against what it was meant to do.
 
-Before this I spent nearly two decades in the salon industry, eight of those years as owner and creative director of my own salon. It taught me to listen closely and to give a place one consistent look and voice. I bring both to how these systems feel to use.
+I don't limit myself to one title. My best work happens where systems, design and people meet, and I stay open to any opportunity where that range creates value.
+
+Open to: AI systems building, automation, brand design, web design, ads and brand content, email and customer support, evaluation, beta testing and collaboration.
+
+## ◾ The Brain
+
+The Brain is the part of the company I'm proudest of: an advanced, portable memory and knowledge system for AI agents, inspired by how a human brain remembers. Every agent files what it learns into its own knowledge shelves, and the Brain turns it into one connected map of nodes and typed relationships. Keyword search, meaning search, the map itself, a sense of importance and a sense of recency each cast a vote, and every answer comes with a trail back to its sources.
+
+See it drawn from the real thing: [arcturiongroup.com/brain](https://arcturiongroup.com/brain)
 
 ## ◾ What I'm building now
 
@@ -48,31 +60,6 @@ Hands-free access to the agent team: ask a question, or read and file notes in t
 </tr>
 </table>
 
-## ◾ By the numbers
-
-<table>
-  <tr>
-    <td align="center"><b>655K+</b><br><sub>nodes in the live memory graph</sub></td>
-    <td align="center"><b>5.6M</b><br><sub>relationships between them</sub></td>
-    <td align="center"><b>82</b><br><sub>relationship types in 12 families</sub></td>
-    <td align="center"><b>1,700+</b><br><sub>tests in the memory engine</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><b>13</b><br><sub>specialist agent workspaces</sub></td>
-    <td align="center"><b>34</b><br><sub>bots in a Grok team</sub></td>
-    <td align="center"><b>6</b><br><sub>coding tools, one instruction source</sub></td>
-    <td align="center"><b>111</b><br><sub>shared agent skills</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><b>19</b><br><sub>knowledge domains in the document vault</sub></td>
-    <td align="center"><b>65</b><br><sub>work tickets closed since Dec 12</sub></td>
-    <td align="center"><b>Nightly</b><br><sub>eval run with a model judge</sub></td>
-    <td align="center"><b>25</b><br><sub>MIT-licensed public tools</sub></td>
-  </tr>
-</table>
-
-<sub>All figures read from my own systems on 14 December 2026. Everything listed here is built and in use; nothing is a plan.</sub>
-
 ## ◾ How the pieces fit
 
 ```mermaid
@@ -86,13 +73,13 @@ flowchart TB
   end
   subgraph TEAM["Agent team"]
     direction LR
-    H["6 coding tools<br/>one instruction source"]
-    A["13 agent workspaces<br/>34-bot Grok team"]
-    S["111 shared skills"]
+    H["Any coding tool<br/>one instruction source"]
+    A["Agent workspaces<br/>teams in Grok"]
+    S["Shared skills"]
   end
   subgraph MEM["Memory"]
     direction LR
-    V["Document vault<br/>19 domains"] --> B[("Knowledge graph<br/>655K+ nodes")] --> D["Dream mode<br/>taste critic"]
+    V["Document vault"] --> B[("The Brain<br/>knowledge graph")] --> D["Dream mode<br/>taste critic"]
   end
   subgraph TRUST["Trust"]
     direction LR
@@ -176,11 +163,10 @@ Also open source, all MIT-licensed:
 
 The production systems behind these (the live memory, the agent team, the apps) stay private because they hold my own data. The public repos are open-source editions of the same tooling.
 
-## ◾ Creative direction
+## ◾ Design and creative direction
 
-- **Salon, 2016 to 2024.** Owner and creative director of my own salon: the branding and look, social content, photo shoots, editorial work and marketing.
 - **Brand systems.** Brand bibles for a family of brands, each with its own palette, type, logo rules and writing voice.
-- **Web design.** [arcturionshop.com](https://arcturionshop.com), a live store designed and directed by me, built with AI coding agents.
+- **Web design.** [arcturiongroup.com](https://arcturiongroup.com) and [arcturionshop.com](https://arcturionshop.com), designed and directed by me, built with AI coding agents.
 - **AI content.** Image, video and voice work directed from brief to finished piece, with ChatGPT image generation, Grok Imagine, Canva AI, fal.ai, Google Veo, Seedance, Google Flow and ElevenLabs.
 
 ## ◾ Stack
